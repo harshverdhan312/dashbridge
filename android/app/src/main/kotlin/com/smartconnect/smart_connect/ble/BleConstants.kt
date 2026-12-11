@@ -1,0 +1,21 @@
+package com.smartconnect.smart_connect.ble
+
+import java.util.UUID
+
+object BleConstants {
+    val SERVICE_UUID: UUID = UUID.fromString("7A4E0001-6B2C-4F19-9D8A-3C5E10B4A900")
+    val SERVICE_DATA_UUID: UUID = UUID.fromString("00007A4E-0000-1000-8000-00805F9B34FB")
+    val TX_EVENT_CHAR_UUID: UUID = UUID.fromString("7A4E0002-6B2C-4F19-9D8A-3C5E10B4A900")
+    val RX_COMMAND_CHAR_UUID: UUID = UUID.fromString("7A4E0003-6B2C-4F19-9D8A-3C5E10B4A900")
+    val DEVICE_INFO_CHAR_UUID: UUID = UUID.fromString("7A4E0004-6B2C-4F19-9D8A-3C5E10B4A900")
+    val CCCD_UUID: UUID = UUID.fromString("00002902-0000-1000-8000-00805f9b34fb")
+
+    const val MAGIC_BYTE: Byte = 0x53 // 'S'
+    const val HEADER_SIZE = 5
+    const val MAX_ATTRIBUTE_BYTES = 512
+    const val DEFAULT_MTU = 23
+    const val REQUESTED_MTU = 517
+    const val ATT_OVERHEAD = 3
+    const val REASSEMBLY_TIMEOUT_MS = 5_000L
+    const val CONNECTION_TIMEOUT_MS = 12_000L
+}

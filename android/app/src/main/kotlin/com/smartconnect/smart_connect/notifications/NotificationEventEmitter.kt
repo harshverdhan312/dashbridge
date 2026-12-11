@@ -1,0 +1,29 @@
+package com.smartconnect.smart_connect.notifications
+
+import android.os.Handler
+import android.os.Looper
+import io.flutter.plugin.common.EventChannel
+
+object NotificationEventEmitter : EventChannel.StreamHandler {
+    private val mainHandler = Handler(Looper.getMainLooper())
+    @Volatile
+    private var eventSink: EventChannel.EventSink? = null
+
+    override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
+        eventSink = events
+    }
+
+    override fun onCancel(arguments: Any?) {
+        eventSink = null
+    }
+
+    fun emit(eventType: String, data: Map<String, Any?>) {
+        val payload = HashMap<String, Any?>(data.size + 2)
+        payload.putAll(data)
+        payload["event"] = eventType
+        payload["emittedAtMs"] = System.currentTimeMillis()
+        mainHandler.post {
+            eventSink?.success(payload)
+        }
+    }
+}
